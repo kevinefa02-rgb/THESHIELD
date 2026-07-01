@@ -1,0 +1,9 @@
+node_modules/
+uploads/*
+!uploads/.gitkeep
+.env
+npm-debug.log
+
+# Outillage local / fichiers hors projet
+.claude/
+checklist-prospection-sites-web.md

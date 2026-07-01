@@ -1,0 +1,20 @@
+{
+  "name": "event-photos",
+  "version": "1.0.0",
+  "description": "Galerie photo collaborative pour événements - les invités uploadent et téléchargent les photos",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "archiver": "^7.0.1",
+    "express": "^4.19.2",
+    "multer": "^2.0.1",
+    "qrcode": "^1.5.4"
+  }
+}

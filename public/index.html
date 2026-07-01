@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galerie de la promo · Remise des diplômes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Barre de navigation -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span id="event-name">THE SHIELD</span>
+      </div>
+      <button class="btn btn-outline btn-sm" id="admin-btn">Admin</button>
+    </div>
+  </nav>
+
+  <!-- En-tête -->
+  <header class="hero">
+    <div class="confetti" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <span class="hero-badge">THE SHIELD CLASS OF 2026 · Soutenances de thèse en pharmacie</span>
+    <h1>Capturons nos <span class="accent">derniers souvenirs</span> ensemble</h1>
+    <p class="subtitle">Partagez ici toutes vos photos et vidéos de ce sublime événement inoubliable avec nous.</p>
+    <div class="hero-actions">
+      <button class="btn btn-primary" id="open-upload">Ajouter des photos</button>
+      <button class="btn btn-secondary" id="download-all">Tout télécharger</button>
+      <button class="btn btn-secondary" id="show-qr">Partager</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Zone d'upload -->
+    <section class="dropzone" id="dropzone">
+      <input type="file" id="file-input" accept="image/*,video/*" multiple hidden />
+      <div class="dropzone-inner">
+        <span class="dropzone-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 9 12 4 17 9" />
+            <line x1="12" y1="4" x2="12" y2="16" />
+          </svg>
+        </span>
+        <p class="dropzone-title">Glissez vos fichiers ici</p>
+        <p class="dropzone-sub">ou cliquez pour parcourir · photos et vidéos acceptées</p>
+      </div>
+      <div class="progress" id="progress" hidden><div class="progress-bar" id="progress-bar"></div></div>
+    </section>
+
+    <!-- Barre d'outils galerie -->
+    <div class="toolbar">
+      <h2 class="toolbar-title">Galerie</h2>
+      <span class="toolbar-count" id="count">0 photo</span>
+      <div class="toolbar-actions">
+        <button class="btn btn-secondary btn-sm" id="select-toggle">Sélectionner</button>
+        <button class="btn btn-primary btn-sm" id="download-selected" hidden>Télécharger (0)</button>
+      </div>
+    </div>
+
+    <!-- Galerie -->
+    <main class="gallery" id="gallery"></main>
+
+    <div class="empty" id="empty" hidden>
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="18" height="18" rx="2" />
+        <circle cx="8.5" cy="8.5" r="1.5" />
+        <polyline points="21 15 16 10 5 21" />
+      </svg>
+      <p>Aucune photo pour le moment.<br />Soyez le premier à immortaliser ce grand jour.</p>
+    </div>
+  </div>
+
+  <footer class="footer">
+    Félicitations à toute la promo. Que cette nouvelle aventure soit belle.
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="icon-btn lightbox-close" id="lightbox-close" aria-label="Fermer">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <div class="lightbox-content" id="lightbox-content"></div>
+    <a class="btn btn-primary" id="lightbox-download" download>Télécharger</a>
+  </div>
+
+  <!-- Modale Partager (QR) -->
+  <div class="modal" id="qr-modal" hidden>
+    <div class="modal-card">
+      <button class="icon-btn modal-close" id="qr-close" aria-label="Fermer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <h3>Partager la galerie</h3>
+      <p class="modal-sub">Faites scanner ce QR code à vos invités, ou partagez le lien.</p>
+      <img id="qr-img" class="qr-img" alt="QR code" />
+      <a id="qr-link" class="qr-url" target="_blank" rel="noopener"></a>
+    </div>
+  </div>
+
+  <!-- Modale Admin -->
+  <div class="modal" id="admin-modal" hidden>
+    <div class="modal-card">
+      <button class="icon-btn modal-close" id="admin-close" aria-label="Fermer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <h3>Espace administrateur</h3>
+      <p class="modal-sub">Connectez-vous pour modérer les photos.</p>
+      <input type="password" id="admin-pwd" class="input" placeholder="Mot de passe" autocomplete="current-password" />
+      <button class="btn btn-primary btn-block" id="admin-login">Se connecter</button>
+      <p class="form-error" id="admin-error" hidden>Mot de passe incorrect.</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
